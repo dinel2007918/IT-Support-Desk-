@@ -9,9 +9,6 @@ import java.util.Optional;
 import com.w2182029.support_desk.model.Customer;
 import org.springframework.stereotype.Repository;
 
-/**
- * Keeps customers in memory, so the data is lost when the application stops.
- */
 @Repository
 public class InMemoryCustomerRepository implements CustomerRepository {
 
