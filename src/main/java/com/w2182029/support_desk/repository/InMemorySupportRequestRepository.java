@@ -26,7 +26,7 @@ public class InMemorySupportRequestRepository implements SupportRequestRepositor
 		save(new Incident(null, "Laptop won't start", "Black screen when switched on",
 				Priority.HIGH, 1L, now));
 		save(new Incident(null, "Email server down", "Nobody can send or receive email",
-				Priority.CRITICAL, 2L, now));
+				Priority.CRITICAL, 2L, now.minusHours(10)));
 		save(new ServiceRequest(null, "Install IntelliJ", "Needed for a new project",
 				Priority.LOW, 3L, now));
 		save(new ChangeRequest(null, "Upgrade office Wi-Fi", "Replace the old routers",
