@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
@@ -30,6 +31,12 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<Map<String, String>> handleUnreadableJson(HttpMessageNotReadableException exception) {
 		return buildResponse(HttpStatus.BAD_REQUEST,
 				new BadRequestException("The JSON is invalid, or a field is missing or has a wrong value"));
+	}
+
+	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+	public ResponseEntity<Map<String, String>> handleWrongParameter(MethodArgumentTypeMismatchException exception) {
+		return buildResponse(HttpStatus.BAD_REQUEST,
+				new BadRequestException("Invalid value for " + exception.getName() + ": " + exception.getValue()));
 	}
 
 	private ResponseEntity<Map<String, String>> buildResponse(HttpStatus status, RuntimeException exception) {

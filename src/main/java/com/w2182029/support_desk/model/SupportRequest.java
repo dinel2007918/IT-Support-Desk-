@@ -36,6 +36,10 @@ public abstract class SupportRequest {
 		this.id = id;
 	}
 
+	public String getType() {
+		return getClass().getSimpleName();
+	}
+
 	public String getTitle() {
 		return title;
 	}
